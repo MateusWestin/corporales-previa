@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio Corporales · Musculação, corrida e recovery em Socorro-SP</title>
+<meta name="description" content="Há 14 anos em Socorro-SP: musculação, assessoria de corrida Corporales Runners, recovery com botas de compressão e miniatletismo. Nota 4,9 em 46 avaliações. Agende pelo WhatsApp.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Figtree:wght@400;500;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  /* tokens: azul-marinho, royal e ciano do feed (Destaques, Runners, Black Week) */
+  --navy: #0B1A4A;
+  --royal: #2B2FB5;
+  --royal-dark: #1F239A;
+  --cyan: #14C6D8;
+  --mist: #E8EEFB;
+  --ink: #070F2E;
+  --bg: light-dark(#F5F7FC, #060D26);
+  --surface: light-dark(#FFFFFF, #0D1A45);
+  --text: light-dark(#0B1A4A, #E8EEFB);
+  --muted: light-dark(#4B5677, #A5B1D4);
+  --line: light-dark(#D7DEF0, #1E2C5E);
+  --brand: light-dark(#0B1A4A, #7FE3EE);
+  --accent-text: light-dark(#2B2FB5, #3FD6E4);
+  --nav-bg: light-dark(rgb(245 247 252 / .74), rgb(6 13 38 / .72));
+  --radius: 18px;
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --maxw: 1240px;
+  --f-display: "Archivo", system-ui, sans-serif;
+  --f-body: "Figtree", system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 clamp(1rem,.95rem + .25vw,1.125rem)/1.6 var(--f-body);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--maxw),100% - 2*var(--pad));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--royal);color:#fff;padding:.75rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:1rem}
+h1,h2,h3{font-family:var(--f-display);font-stretch:85%;line-height:.98;letter-spacing:-.02em;margin:0;font-weight:850}
+h2{font-size:clamp(2.2rem,1.4rem + 4vw,4.6rem)}
+.lead{font-size:clamp(1.05rem,1rem + .4vw,1.3rem);color:var(--muted);max-width:56ch}
+.word{display:inline-block;white-space:nowrap;will-change:transform}
+.line-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:700 1rem/1 var(--f-body);text-decoration:none;padding:1rem 1.4rem;border-radius:999px;border:2px solid transparent;transition:transform .25s,background .25s,color .25s,border-color .25s;cursor:pointer}
+.btn svg{width:1.25em;height:1.25em;flex:none}
+.btn-sun{background:var(--royal);color:#fff}
+.btn-sun:hover{transform:translateY(-2px);background:var(--royal-dark)}
+.btn-ghost{border-color:currentColor;color:var(--text);background:transparent}
+.btn-ghost:hover{background:var(--text);color:var(--bg)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);background:var(--nav-bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--brand)}
+.logo svg{height:44px;width:auto}
+.nav ul{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted)}
+.nav ul a:hover{color:var(--text)}
+.nav .btn{padding:.7rem 1.1rem;font-size:.92rem}
+@media (max-width:860px){.nav ul{display:none}}
+@media (max-width:420px){.nav .btn span{display:none}.nav .btn{padding:.7rem}}
+
+/* hero: foto em tela cheia, título no estilo dos posts "Destaques Runners" */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate;padding-top:72px;background:var(--ink)}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 42%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(0deg,rgb(7 15 46 / .96) 0%,rgb(7 15 46 / .55) 38%,rgb(7 15 46 / 0) 70%),
+  linear-gradient(90deg,rgb(7 15 46 / .7) 0%,rgb(7 15 46 / 0) 60%)}
+.hero-inner{padding-block:clamp(2rem,5vw,3.5rem)}
+.hero-meta{margin:0 0 1rem;font-weight:600;font-size:.92rem;color:#C9D3F2;letter-spacing:.01em}
+.hero h1{font-size:clamp(3.4rem,1.2rem + 9vw,10.5rem);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.005em;max-width:11ch}
+.hero h1 em{color:var(--cyan);font-style:italic}
+.hero h1 .line-mask{padding:.16em .06em .04em 0;margin:-.16em -.06em -.04em 0}
+.hero-foot{display:grid;grid-template-columns:minmax(0,46ch) auto;justify-content:space-between;gap:1.5rem 3rem;align-items:center;margin-top:clamp(1.5rem,3vw,2.5rem);padding-top:1.5rem;border-top:1px solid rgb(255 255 255 / .18)}
+.hero-foot p{margin:0;color:#DCE4F8;font-size:clamp(1rem,.95rem + .25vw,1.15rem)}
+.hero-act{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.hero .rating{margin:0;color:#C9D3F2}
+.hero .rating b{color:#fff}
+.hero .stars{color:var(--cyan)}
+.btn-cyan{background:var(--cyan);color:var(--navy)}
+.btn-cyan:hover{transform:translateY(-2px);background:#fff}
+@media (min-width:961px){
+  .hero h1{font-size:clamp(4rem,6.6vw,9rem)}
+  .hero-bg{left:34%}
+  .hero::before{background:
+    linear-gradient(90deg,var(--ink) 34%,rgb(7 15 46 / .55) 46%,rgb(7 15 46 / 0) 62%),
+    linear-gradient(0deg,rgb(7 15 46 / .9) 0%,rgb(7 15 46 / 0) 40%)}
+}
+@media (max-width:760px){
+  .hero-foot{grid-template-columns:1fr}
+  .hero-bg img{object-position:58% 40%}
+}
+
+/* faixa */
+.band{background:var(--navy);color:var(--mist);overflow:hidden;padding-block:1.4rem;border-block:1px solid rgb(255 255 255 / .08)}
+.band-track{display:flex;width:max-content;will-change:transform}
+.band-item{display:flex;align-items:center;gap:2rem;padding-right:2rem;font:850 clamp(1.8rem,1.2rem + 2.6vw,3.4rem)/1 var(--f-display);font-stretch:75%;text-transform:uppercase;white-space:nowrap}
+.band-item i{width:.55em;height:.55em;border-radius:50%;background:var(--cyan);flex:none}
+.band-item span:nth-child(4n+3){-webkit-text-stroke:1.5px var(--mist);color:transparent}
+
+/* números */
+.stats{padding-block:clamp(4rem,9vw,8rem)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:var(--bg);padding:clamp(1.4rem,3vw,2.4rem)}
+.stat .num{font:900 clamp(3rem,2rem + 4vw,5.5rem)/1 var(--f-display);font-stretch:72%;color:var(--brand);font-variant-numeric:tabular-nums}
+.stat p{margin:.6rem 0 0;color:var(--muted);font-weight:500;max-width:22ch}
+@media (max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* modalidades */
+.section{padding-block:clamp(4rem,9vw,8rem)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,5vw,3.5rem)}
+.section-head .lead{margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;perspective:1400px}
+.card{position:relative;min-height:400px}
+.card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.card.is-flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);padding:1.6rem;display:flex;flex-direction:column;overflow:hidden}
+.front{background:var(--surface);border:1px solid var(--line)}
+.front .n{font:900 5.5rem/.8 var(--f-display);font-stretch:70%;color:var(--line)}
+.front h3{font-size:2.1rem;font-stretch:80%;margin-top:auto}
+.front p{color:var(--muted);margin:.7rem 0 1.2rem}
+.card:nth-child(2) .front{background:var(--navy);color:var(--mist);border-color:var(--navy)}
+.card:nth-child(2) .front p{color:#AEB9E0}.card:nth-child(2) .front .n{color:#1E2C66}
+.card:nth-child(3) .front{background:var(--royal);color:#fff;border-color:var(--royal)}
+.card:nth-child(3) .front p{color:#D6DAFF}.card:nth-child(3) .front .n{color:#4A4FD0}
+.back{transform:rotateY(180deg);background:var(--ink);color:var(--mist)}
+.back h3{font-size:1.6rem;font-stretch:80%;margin-bottom:.8rem}
+.back ul{margin:0 0 1rem;padding-left:1.1rem;color:#B6C1E6}.back li::marker{color:var(--cyan)}
+.back li{margin-bottom:.35rem}
+.back .btn{margin-top:auto;align-self:flex-start;padding:.8rem 1.1rem;font-size:.92rem}
+.flip{margin-top:auto;align-self:flex-start;background:none;border:0;padding:0;font:700 .95rem var(--f-body);color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.back .flip{margin-top:.9rem}
+@media (max-width:1060px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}.card{min-height:360px}}
+
+/* recovery */
+.recovery{background:var(--surface);border-block:1px solid var(--line)}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.rec-photos{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.rec-photos .reveal:nth-child(2){margin-top:4rem}
+.reveal{border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4.4}
+.reveal img{width:100%;height:100%;object-fit:cover}
+.rec-list{list-style:none;padding:0;margin:2rem 0;display:grid;gap:1rem}
+.rec-list li{display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;align-items:start;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.rec-list b{display:block;font-size:1.08rem}
+.rec-list span{color:var(--muted)}
+.rec-list .dot{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--mist);color:var(--royal);display:grid;place-items:center;font:850 1rem var(--f-display)}
+.price{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:1.2rem 1.4rem;border-radius:var(--radius);background:var(--navy);color:var(--mist);margin-bottom:1.6rem}
+.price strong{font:900 2.4rem/1 var(--f-display);font-stretch:75%;color:#fff}
+.price small{display:block;color:#AEB9E0;font-size:.85rem}
+@media (max-width:860px){.rec-grid{grid-template-columns:1fr}}
+
+/* runners parallax */
+.runners{position:relative;min-height:clamp(560px,90vh,860px);display:grid;align-items:end;overflow:hidden;color:#fff;isolation:isolate}
+.runners-bg{position:absolute;inset:-18% 0;z-index:-2}
+.runners-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.runners::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(7 15 46 / 0) 30%,rgb(7 15 46 / .9))}
+.runners .wrap{padding-block:clamp(3rem,7vw,6rem);display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:end}
+.runners h2{font-size:clamp(2.6rem,1.4rem + 5.5vw,6.4rem);font-stretch:72%}
+.runners p{color:#DCE4F8;max-width:44ch;margin:0 0 1.4rem}
+@media (max-width:760px){.runners .wrap{grid-template-columns:1fr}}
+
+/* galeria */
+.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1rem}
+.gallery .reveal{aspect-ratio:auto;height:clamp(320px,38vw,540px)}
+.gallery figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+@media (max-width:760px){.gallery{grid-template-columns:1fr 1fr}.gallery figure:first-child{grid-column:1/-1}.gallery .reveal{height:clamp(240px,62vw,420px)}}
+figure{margin:0}
+
+/* depoimentos */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;font:800 clamp(1.5rem,1.1rem + 1.2vw,2.2rem)/1.05 var(--f-display);font-stretch:82%}
+.quote::before{content:"“";display:block;color:var(--accent-text);font-size:3.5rem;line-height:.6;margin-bottom:.6rem}
+.quotes-note{margin-top:1.2rem;color:var(--muted);font-size:.95rem}
+.community{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center;margin-top:clamp(3rem,7vw,5rem)}
+.community .reveal{aspect-ratio:4/5}
+.community .reveal img{object-position:50% 25%}
+@media (max-width:860px){.quotes{grid-template-columns:1fr}.community{grid-template-columns:1fr}}
+
+/* cta final */
+.final{background:var(--navy);color:var(--mist);border-radius:calc(var(--radius)*2);padding:clamp(2.5rem,7vw,6rem);position:relative;overflow:hidden;text-align:left}
+.final h2{color:#fff;font-size:clamp(2.6rem,1.4rem + 5vw,6rem);font-stretch:72%;max-width:14ch}
+.final p{color:#B6C1E6;max-width:48ch;margin:1.4rem 0 2rem}
+.final .btn-sun{background:var(--cyan);color:var(--navy)}.final .btn-sun:hover{background:#fff}
+.final .btn-ghost{color:#fff}
+.final .btn-ghost:hover{background:#fff;color:var(--navy)}
+.final-sun{position:absolute;right:-8%;top:-30%;width:min(520px,70vw);opacity:.16;pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;position:relative}
+.contact-grid a,.contact-grid div{display:block;text-decoration:none;padding:1.1rem 1.2rem;border-radius:14px;background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .12)}
+.contact-grid small{display:block;color:#8FA0D6;font-size:.8rem;margin-bottom:.2rem}
+.contact-grid strong{color:#fff}
+.contact-grid a:hover{background:rgb(255 255 255 / .12)}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+
+footer{padding:3rem 0 6rem;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+footer .logo svg{height:36px}
+
+footer .credit a{color:var(--accent-text);font-weight:600;text-underline-offset:3px}
+
+/* whatsapp flutuante */
+.wa-float{position:fixed;right:clamp(1rem,3vw,1.75rem);bottom:clamp(1rem,3vw,1.75rem);z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgb(0 0 0 / .45);animation:wa-bob 3.2s ease-in-out infinite}
+.wa-float svg{width:32px;height:32px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:wa-ring 2.4s ease-out infinite}
+@keyframes wa-ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+@keyframes wa-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- símbolo do logo, reaproveitado -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="sun-clip"><circle cx="40" cy="30" r="22"/></clipPath>
+    <symbol id="sun" viewBox="0 0 80 52">
+      <g clip-path="url(#sun-clip)" fill="currentColor">
+        <rect x="10" y="8" width="60" height="1.6"/><rect x="10" y="12" width="60" height="1.6"/>
+        <rect x="10" y="16" width="60" height="1.8"/><rect x="10" y="20" width="60" height="2"/>
+        <rect x="10" y="24.4" width="60" height="2.2"/><rect x="10" y="29" width="60" height="2.6"/>
+        <rect x="10" y="34" width="60" height="3"/><rect x="10" y="39.6" width="60" height="3.4"/>
+      </g>
+      <!-- figura alongando, simplificada -->
+      <g fill="currentColor">
+        <circle cx="44.5" cy="17.5" r="3.4"/>
+        <path d="M41.5 22.5c3.4-1.2 6.2.2 6.6 4.2l.9 10.6-6.4.4-1.5-7.4-8.4 5.3-2.3-2.4z"/>
+        <path d="M27 38.6c4.5-.9 15.8-1.2 23.5-.6l1.2 2.9-25.6.6z"/>
+      </g>
+      <path d="M4 45.5C24 39 56 39 76 45.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.9 2 7L3.2 29l6.6-2.1c2 1.1 4 1.6 6.2 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.3c-2 0-3.9-.5-5.6-1.6l-.4-.2-3.9 1.2 1.3-3.8-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.3 16 26.3zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" role="banner">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Estúdio Corporales, início">
+      <svg viewBox="0 0 262 52" role="img" aria-hidden="true">
+        <use href="#sun" width="80" height="52"/>
+        <text x="80" y="36" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="24" textLength="178" lengthAdjust="spacingAndGlyphs" fill="currentColor">CORPORALES</text>
+      </svg>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#modalidades">Modalidades</a></li>
+        <li><a href="#recovery">Recovery</a></li>
+        <li><a href="#runners">Runners</a></li>
+        <li><a href="#alunos">Alunos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-sun" data-wa="Olá! Vi o site da Corporales e quero agendar uma aula experimental." href="https://wa.me/5519999150771">
+      <svg aria-hidden="true"><use href="#wa"/></svg><span>Agendar aula</span>
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="topo">
+    <div class="hero-bg"><img src="assets/trilha-cachoeira.jpg" alt="Aluno da Corporales Runners correndo em trilha com cachoeira ao fundo, na prova Nature Runners em Socorro" width="1280" height="1600" fetchpriority="high"></div>
+    <div class="wrap hero-inner">
+      <p class="hero-meta hero-fade">Estúdio Corporales · Socorro-SP · desde 2012</p>
+      <h1 class="split">Você vem pelo treino <em>e fica pelas pessoas</em></h1>
+      <div class="hero-foot hero-fade">
+        <p>Musculação, assessoria de corrida e recovery com atenção de verdade, num lugar onde todo mundo se sente bem.</p>
+        <div class="hero-act">
+          <a class="btn btn-cyan" data-wa="Olá! Quero agendar uma aula experimental na Corporales." href="https://wa.me/5519999150771">
+            <svg aria-hidden="true"><use href="#wa"/></svg>Agendar aula experimental
+          </a>
+          <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><b>4,9</b> em 46 avaliações</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-label="Modalidades: musculação, assessoria de corrida, recovery, miniatletismo e plano performance">
+    <div class="band-track" aria-hidden="true">
+      <div class="band-item"><span>Musculação</span><i></i><span>Assessoria de corrida</span><i></i><span>Recovery</span><i></i><span>Miniatletismo</span><i></i><span>Plano Performance</span><i></i></div>
+      <div class="band-item"><span>Musculação</span><i></i><span>Assessoria de corrida</span><i></i><span>Recovery</span><i></i><span>Miniatletismo</span><i></i><span>Plano Performance</span><i></i></div>
+    </div>
+  </div>
+
+  <section class="stats" aria-label="A Corporales em números">
+    <div class="wrap stats-grid">
+      <div class="stat"><div class="num" data-count="14">14</div><p>anos transformando vidas em Socorro-SP</p></div>
+      <div class="stat"><div class="num" data-count="4.9" data-dec="1">4,9</div><p>de nota média dada pelos alunos</p></div>
+      <div class="stat"><div class="num" data-count="46">46</div><p>avaliações de quem treina com a gente</p></div>
+      <div class="stat"><div class="num" data-count="4">4</div><p>modalidades, da musculação ao recovery</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="modalidades">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="split">Conheça as nossas modalidades</h2>
+        <p class="lead">Cada uma pensada para uma fase da sua evolução. Toque no cartão para ver os detalhes.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-inner">
+            <div class="face front">
+              <span class="n" aria-hidden="true">01</span>
+              <h3>Musculação</h3>
+              <p>Treino com acompanhamento de quem é apaixonado por educação física.</p>
+              <button class="flip" aria-expanded="false">Ver detalhes</button>
+            </div>
+            <div class="face back">
+              <h3>Musculação</h3>
+              <ul><li>Treino orientado para o seu objetivo</li><li>Atenção individual da equipe</li><li>Disposição que vai além da academia</li></ul>
+              <a class="btn btn-sun" data-wa="Olá! Quero saber mais sobre a musculação na Corporales." href="https://wa.me/5519999150771">Quero treinar</a>
+              <button class="flip" aria-expanded="true">Voltar</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-inner">
+            <div class="face front">
+              <span class="n" aria-hidden="true">02</span>
+              <h3>Assessoria de corrida</h3>
+              <p>A Corporales Runners, nossa assessoria própria, do primeiro 5 km às provas de trilha.</p>
+              <button class="flip" aria-expanded="false">Ver detalhes</button>
+            </div>
+            <div class="face back">
+              <h3>Corporales Runners</h3>
+              <ul><li>Planilha e acompanhamento</li><li>Treinos em grupo e provas juntos</li><li>Destaques da semana para quem evolui</li></ul>
+              <a class="btn btn-sun" data-wa="Olá! Quero entrar na assessoria Corporales Runners." href="https://wa.me/5519999150771">Quero correr</a>
+              <button class="flip" aria-expanded="true">Voltar</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-inner">
+            <div class="face front">
+              <span class="n" aria-hidden="true">03</span>
+              <h3>Recovery</h3>
+              <p>Botas de compressão pneumática e massageador elétrico para voltar mais forte.</p>
+              <button class="flip" aria-expanded="false">Ver detalhes</button>
+            </div>
+            <div class="face back">
+              <h3>Recovery</h3>
+              <ul><li>Alívio da fadiga e das dores musculares</li><li>Circulação e drenagem</li><li>Ambiente pra desligar (vale cochilo)</li></ul>
+              <a class="btn btn-sun" data-wa="Olá! Quero agendar uma sessão de Recovery na Corporales." href="https://wa.me/5519999150771">Agendar sessão</a>
+              <button class="flip" aria-expanded="true">Voltar</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-inner">
+            <div class="face front">
+              <span class="n" aria-hidden="true">04</span>
+              <h3>Miniatletismo</h3>
+              <p>Esporte desde cedo, com brincadeiras, desafios e muitas amizades.</p>
+              <button class="flip" aria-expanded="false">Ver detalhes</button>
+            </div>
+            <div class="face back">
+              <h3>Miniatletismo</h3>
+              <ul><li>Atividades para crianças</li><li>Participação em eventos, como o MTB Sprint</li><li>Movimento com diversão</li></ul>
+              <a class="btn btn-sun" data-wa="Olá! Quero saber sobre o Miniatletismo Corporales para meu filho(a)." href="https://wa.me/5519999150771">Inscrever criança</a>
+              <button class="flip" aria-expanded="true">Voltar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section recovery" id="recovery">
+    <div class="wrap rec-grid">
+      <div class="rec-photos">
+        <div class="reveal"><img src="assets/recovery-botas.jpg" alt="Aluna relaxando com as botas de compressão pneumática no espaço de Recovery da Corporales" loading="lazy" style="object-position:50% 70%"></div>
+        <div class="reveal"><img src="assets/recovery-massageador.jpg" alt="Massageador elétrico sendo usado na coxa após o treino" loading="lazy"></div>
+      </div>
+      <div>
+        <h2 class="split">Desacelere, recupere e evolua.</h2>
+        <p class="lead" style="margin-top:1.2rem">Depois de um treino intenso ou daquele longão, o corpo precisa do estímulo certo para se regenerar. Cuidar do corpo depois do exercício é tão importante quanto se dedicar durante ele.</p>
+        <ul class="rec-list">
+          <li><span class="dot" aria-hidden="true">1</span><div><b>Alívio da fadiga</b><span>Menos dor muscular e pernas mais leves.</span></div></li>
+          <li><span class="dot" aria-hidden="true">2</span><div><b>Circulação e drenagem</b><span>Compressão pneumática que ajuda o sangue a circular.</span></div></li>
+          <li><span class="dot" aria-hidden="true">3</span><div><b>Volta mais rápida</b><span>Pronto para o próximo treino ou a próxima prova.</span></div></li>
+        </ul>
+        <div class="price">
+          <div><small>Plano Performance, para alunos da assessoria</small><strong>R$ 89,90<span style="font-size:1rem">/mês</span></strong></div>
+          <small>8 sessões de cardio · esteira · recovery</small>
+        </div>
+        <a class="btn btn-sun" data-wa="Olá! Quero conhecer o Recovery e o Plano Performance da Corporales." href="https://wa.me/5519999150771"><svg aria-hidden="true"><use href="#wa"/></svg>Agendar minha experiência</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="runners" id="runners">
+    <div class="runners-bg"><img src="assets/corredor-estrada.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <h2 class="split">Corporales Runners</h2>
+      <div>
+        <p>Nossa assessoria própria treina junto e corre junto: do asfalto às trilhas da Nature Runners aqui em Socorro. Toda semana a gente celebra quem se destacou.</p>
+        <a class="btn btn-sun" data-wa="Olá! Quero correr com a Corporales Runners." href="https://wa.me/5519999150771"><svg aria-hidden="true"><use href="#wa"/></svg>Quero correr com vocês</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap gallery">
+      <figure><div class="reveal"><img src="assets/corredora-chegada.jpg" alt="Corredora comemorando de braços abertos na estrada durante a Nature Runners" loading="lazy"></div><figcaption>Nature Runners 4, Socorro 2026</figcaption></figure>
+      <figure><div class="reveal"><img src="assets/corredora-sorriso.jpg" alt="Corredora sorrindo durante a prova, com camiseta laranja da Nature Runners" loading="lazy"></div><figcaption>Pequenos passos, grandes resultados</figcaption></figure>
+      <figure><div class="reveal"><img src="assets/corredora-trilha.jpg" alt="Corredora na trilha com cachoeira ao fundo" loading="lazy"></div><figcaption>Do asfalto à trilha</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="alunos" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="split">O que os alunos dizem.</h2>
+      <div class="quotes">
+        <blockquote class="quote">Me ajudou muito.</blockquote>
+        <blockquote class="quote">Não só no dia a dia.</blockquote>
+        <blockquote class="quote">Eu me sinto muito bem aqui.</blockquote>
+      </div>
+      <p class="quotes-note">Relatos de alunos no aniversário de 14 anos da Corporales · nota 4,9 em 46 avaliações.</p>
+
+      <div class="community">
+        <div class="reveal"><img src="assets/aniversario-14-anos.jpg" alt="Alunos e equipe reunidos na festa de 14 anos da Corporales" loading="lazy"></div>
+        <div>
+          <h2 class="split">O treino acaba, a disposição fica.</h2>
+          <p class="lead" style="margin-top:1.2rem">Na festa de 14 anos, ouvimos histórias de superação, de obstáculos vencidos depois de momentos delicados de saúde e da força de não desistir. É isso que nos move: cuidar da saúde e do bem-estar com leveza, cuidado e dedicação.</p>
+          <p style="margin-top:2rem"><a class="btn btn-sun" data-wa="Olá! Quero fazer parte da família Corporales. Como funciona?" href="https://wa.me/5519999150771"><svg aria-hidden="true"><use href="#wa"/></svg>Quero fazer parte</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="contato">
+    <div class="wrap">
+      <div class="final">
+        <svg class="final-sun" viewBox="0 0 80 52" aria-hidden="true" style="color:var(--cyan)"><use href="#sun"/></svg>
+        <h2 class="split">Sua melhor versão começa com uma mensagem.</h2>
+        <p>Chame a equipe no WhatsApp, conte seu objetivo e agende sua aula experimental. A gente te ajuda a escolher a modalidade certa.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-sun" data-wa="Olá! Vi o site e quero começar na Corporales. Podem me ajudar?" href="https://wa.me/5519999150771"><svg aria-hidden="true"><use href="#wa"/></svg>Chamar no WhatsApp</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/estudiocorporales/" target="_blank" rel="noopener">Ver o Instagram</a>
+        </div>
+        <div class="contact-grid">
+          <a data-wa="Olá! Vim pelo site da Corporales." href="https://wa.me/5519999150771"><small>WhatsApp</small><strong>(19) 99915-0771</strong></a>
+          <a href="https://www.instagram.com/estudiocorporales/" target="_blank" rel="noopener"><small>Instagram</small><strong>@estudiocorporales</strong></a>
+          <div><small>Onde estamos</small><strong>Socorro · SP</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Voltar ao topo">
+      <svg viewBox="0 0 262 52" aria-hidden="true"><use href="#sun" width="80" height="52"/><text x="80" y="36" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="24" textLength="178" lengthAdjust="spacingAndGlyphs" fill="currentColor">CORPORALES</text></svg>
+    </a>
+    <span class="credit">Prévia de página criada pela <a href="https://mawtech.com.br/" target="_blank" rel="noopener">Maw Tech</a></span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Olá! Vim pelo site da Corporales e quero mais informações." href="https://wa.me/5519999150771" aria-label="Falar com a Corporales no WhatsApp">
+  <svg aria-hidden="true"><use href="#wa"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// links do WhatsApp com mensagem pronta
+document.querySelectorAll('[data-wa]').forEach(a => {
+  a.href = 'https://wa.me/5519999150771?text=' + encodeURIComponent(a.dataset.wa);
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+// cartões: virar ao tocar
+document.querySelectorAll('.card').forEach(card => {
+  card.querySelectorAll('.flip').forEach(btn => btn.addEventListener('click', () => {
+    const flipped = card.classList.toggle('is-flipped');
+    card.querySelector('.front').inert = flipped;
+    card.querySelector('.back').inert = !flipped;
+    (flipped ? card.querySelector('.back .btn') : card.querySelector('.front .flip')).focus({preventScroll:true});
+  }));
+  card.querySelector('.back').inert = true;
+});
+
+// quebra títulos em palavras (mantendo <em>)
+function splitWords(el){
+  const walk = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const mask = document.createElement('span'); mask.className = 'line-mask';
+          const w = document.createElement('span'); w.className = 'word'; w.textContent = part;
+          mask.append(w); frag.append(mask);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  };
+  el.setAttribute('aria-label', el.textContent.trim());
+  walk(el);
+  [...el.children].forEach(c => c.setAttribute('aria-hidden','true'));
+  return el.querySelectorAll('.word');
+}
+
+if (window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // hero: momento coreografado
+    const heroWords = splitWords(document.querySelector('.hero h1'));
+    const tl = gsap.timeline({defaults:{ease:'power4.out'}});
+    tl.fromTo('.hero-bg', {clipPath:'inset(0 0 100% 0)'}, {clipPath:'inset(0 0 0% 0)', duration:1.3, ease:'expo.inOut'}, 0)
+      .from('.hero-bg img', {scale:1.3, duration:2.2, ease:'expo.out'}, 0.2)
+      .from(heroWords, {yPercent:110, duration:1, stagger:.06}, 0.7)
+      .from('.hero-fade', {y:24, autoAlpha:0, duration:.8, stagger:.15}, 1.1);
+
+    // títulos de seção palavra por palavra
+    document.querySelectorAll('.split').forEach(h => {
+      if (h.closest('.hero')) return;
+      const words = splitWords(h);
+      gsap.from(words, {yPercent:110, duration:.9, stagger:.06, ease:'power4.out',
+        scrollTrigger:{trigger:h, start:'top 85%'}});
+    });
+
+    // faixa de modalidades que acelera com o scroll
+    const band = gsap.to('.band-track', {xPercent:-50, duration:22, ease:'none', repeat:-1});
+    ScrollTrigger.create({
+      onUpdate(self){
+        const v = Math.min(Math.abs(self.getVelocity())/180, 6);
+        gsap.to(band, {timeScale: (self.direction === 1 ? 1 : -1) * (1 + v), duration:.2, overwrite:true});
+        gsap.to(band, {timeScale: self.direction === 1 ? 1 : -1, duration:1.2, delay:.25, ease:'power2.out'});
+      }
+    });
+
+    // números contando do zero
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), o = {v:0};
+      gsap.to(o, {v:end, duration:2, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 88%'},
+        onUpdate(){ el.textContent = o.v.toLocaleString('pt-BR',{minimumFractionDigits:dec, maximumFractionDigits:dec}); }});
+    });
+
+    // cartões entram virando como cartas
+    gsap.from('.card-inner', {rotateY:-180, y:60, autoAlpha:0, duration:1.1, stagger:.14, ease:'power3.out',
+      scrollTrigger:{trigger:'.cards', start:'top 80%'},
+      clearProps:'transform,opacity,visibility'});
+
+    // fotos em cortina
+    document.querySelectorAll('.reveal').forEach(box => {
+      if (box.classList.contains('reveal-hero')) return;
+      const t = gsap.timeline({scrollTrigger:{trigger:box, start:'top 85%'}});
+      t.fromTo(box, {clipPath:'inset(0 0 100% 0)'}, {clipPath:'inset(0 0 0% 0)', duration:1.2, ease:'expo.inOut'})
+       .from(box.querySelector('img'), {scale:1.3, duration:1.6, ease:'expo.out'}, .15);
+    });
+
+    // profundidade na foto dos Runners
+    gsap.fromTo('.runners-bg', {yPercent:-12}, {yPercent:12, ease:'none',
+      scrollTrigger:{trigger:'.runners', start:'top bottom', end:'bottom top', scrub:true}});
+
+    // lista do recovery
+    gsap.from('.rec-list li', {x:-30, autoAlpha:0, duration:.7, stagger:.12, ease:'power3.out',
+      scrollTrigger:{trigger:'.rec-list', start:'top 85%'}});
+    gsap.from('.quote', {y:50, autoAlpha:0, duration:.8, stagger:.12, ease:'power3.out',
+      scrollTrigger:{trigger:'.quotes', start:'top 85%'}});
+  });
+}
+</script>
+</body>
+</html>
